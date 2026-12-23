@@ -4,7 +4,7 @@ license="All Rights Reserved"
 [[mods]]
 modId="better_abyssal_horror"
 version="0.1.0"
-displayName="Better Abyssal Horror"
+displayName="The Sleeper"
 description='''The Sleeper hunts expeditions in the Deep Void. Destructive encounters require server opt-in.'''
 [[dependencies.better_abyssal_horror]]
 modId="forge"
