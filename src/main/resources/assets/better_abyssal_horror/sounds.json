@@ -1,0 +1,5 @@
+{
+  "yawn":{"sounds":[{"name":"better_abyssal_horror:yawn","attenuation_distance":210}]},
+  "grasp":{"sounds":[{"name":"better_abyssal_horror:grasp","attenuation_distance":80}]},
+  "gulp":{"sounds":[{"name":"better_abyssal_horror:gulp","attenuation_distance":100}]}
+}

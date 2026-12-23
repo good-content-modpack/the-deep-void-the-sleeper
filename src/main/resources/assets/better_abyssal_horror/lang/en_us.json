@@ -1,0 +1,5 @@
+{
+  "death.attack.better_abyssal_horror.consumption":"%1$s was swallowed by the Sleeper",
+  "death.attack.better_abyssal_horror.consumption.player":"%1$s was swallowed by the Sleeper while escaping %2$s",
+  "entity.better_abyssal_horror.grip":"The Sleeper"
+}
