@@ -1,4 +1,4 @@
-# The Sleeper
+# The Deep Void: The Sleeper
 
 Standalone Forge 1.20.1 mod for Good Content. Requires matching client and server installations, The Deep Void, Death's Door: Injuries & Treatment and Scout Your Spawn and their dependencies. Tested against Forge 47.4.29 / Java 17. The client body-render hook depends on Death's Door 1.0.0's renderer and MixinExtras; recheck it when changing that provider.
 
