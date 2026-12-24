@@ -1,0 +1,5 @@
+{
+  "yawn":{"sounds":[{"name":"the_sleeper:yawn","attenuation_distance":210}]},
+  "grasp":{"sounds":[{"name":"the_sleeper:grasp","attenuation_distance":80}]},
+  "gulp":{"sounds":[{"name":"the_sleeper:gulp","attenuation_distance":100}]}
+}

@@ -6,7 +6,7 @@ modId="sleeper_check"
 version="0.1.0"
 displayName="Disposable Sleeper expedition check — DO NOT SHIP"
 [[dependencies.sleeper_check]]
-modId="better_abyssal_horror"
+modId="the_sleeper"
 mandatory=true
 versionRange="[0.1.0,)"
 ordering="AFTER"

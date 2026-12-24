@@ -1,4 +1,4 @@
-package com.bettercontent.betterabyssalhorror;
+package com.goodcontent.thesleeper;
 
 /** Durations in server ticks. The clock on each state begins at zero. */
 public final class HuntRules {

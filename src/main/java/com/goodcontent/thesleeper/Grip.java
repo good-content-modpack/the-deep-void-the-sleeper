@@ -1,4 +1,4 @@
-package com.bettercontent.betterabyssalhorror;
+package com.goodcontent.thesleeper;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;

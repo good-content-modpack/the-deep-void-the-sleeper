@@ -1,4 +1,4 @@
 pluginManagement {
     repositories { maven { url = 'https://maven.minecraftforge.net' }; gradlePluginPortal(); mavenCentral() }
 }
-rootProject.name = 'better-abyssal-horror'
+rootProject.name = 'the-deep-void-the-sleeper'

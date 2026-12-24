@@ -1,0 +1,5 @@
+{
+  "death.attack.the_sleeper.consumption":"%1$s was swallowed by the Sleeper",
+  "death.attack.the_sleeper.consumption.player":"%1$s was swallowed by the Sleeper while escaping %2$s",
+  "entity.the_sleeper.grip":"The Sleeper"
+}

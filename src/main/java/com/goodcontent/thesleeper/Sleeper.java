@@ -1,7 +1,7 @@
-package com.bettercontent.betterabyssalhorror;
+package com.goodcontent.thesleeper;
 
-import com.bettercontent.betterabyssalhorror.client.SleeperView;
-import com.bettercontent.betterdeathsdoor.api.event.InjuryEvent;
+import com.goodcontent.thesleeper.client.SleeperView;
+import com.goodcontent.deathsdoor.api.event.InjuryEvent;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -28,7 +28,7 @@ import org.slf4j.Logger;
 
 @Mod(Sleeper.ID)
 public final class Sleeper {
-    public static final String ID = "better_abyssal_horror";
+    public static final String ID = "the_sleeper";
     public static final ResourceKey<Level> VOID = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("the_deep_void:deep_void"));
     static final Logger LOG = LogUtils.getLogger();
     static final ResourceKey<DamageType> BITE = ResourceKey.create(Registries.DAMAGE_TYPE, id("consumption"));

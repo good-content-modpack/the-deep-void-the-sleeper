@@ -1,8 +1,8 @@
-package com.bettercontent.betterabyssalhorror;
+package com.goodcontent.thesleeper;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import static com.bettercontent.betterabyssalhorror.HuntRules.*;
+import static com.goodcontent.thesleeper.HuntRules.*;
 
 class HuntRulesTest {
     @Test void damageEscalatesWithoutOverflow() {

@@ -3,11 +3,11 @@ plugins {
     id 'net.minecraftforge.gradle' version '6.0.54'
 }
 version = '0.1.0'
-group = 'com.bettercontent'
+group = 'com.goodcontent'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 minecraft { mappings channel: 'official', version: '1.20.1' }
 repositories { maven { url = 'https://maven.minecraftforge.net' }; mavenCentral() }
-def mods = file(System.getenv('BC_CUSTOM_MOD_JAR_DIR') ?: '../../better-content-modpack/mods')
+def mods = file(System.getenv('BC_CUSTOM_MOD_JAR_DIR') ?: '../../good-content-modpack/mods')
 sourceSets {
     fixture {
         compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
@@ -15,16 +15,16 @@ sourceSets {
 }
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.29'
-    compileOnly files("$mods/better-deaths-door-1.0.0.jar")
+    compileOnly files("$mods/deaths-door-injuries-and-treatment-1.0.0.jar")
     // Already supplied at runtime by Death's Door.
     compileOnly 'io.github.llamalad7:mixinextras-common:0.5.4'
-    fixtureCompileOnly files("$mods/better-spawns-1.0.0.jar")
+    fixtureCompileOnly files("$mods/scout-your-spawn-1.0.0.jar")
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
 }
 test { useJUnitPlatform() }
 jar {
-    manifest.attributes('MixinConfigs': 'better_abyssal_horror.mixins.json')
+    manifest.attributes('MixinConfigs': 'the_sleeper.mixins.json')
     finalizedBy 'reobfJar'
 }
 tasks.register('fixtureJar', Jar) {

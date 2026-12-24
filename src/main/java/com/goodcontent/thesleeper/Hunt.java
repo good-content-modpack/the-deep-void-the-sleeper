@@ -1,4 +1,4 @@
-package com.bettercontent.betterabyssalhorror;
+package com.goodcontent.thesleeper;
 
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -15,8 +15,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.network.PacketDistributor;
-import static com.bettercontent.betterabyssalhorror.Scene.Phase;
-import static com.bettercontent.betterabyssalhorror.Sleeper.*;
+import static com.goodcontent.thesleeper.Scene.Phase;
+import static com.goodcontent.thesleeper.Sleeper.*;
 
 /** Owned by the server thread; only the interrupted-passenger recovery mark survives a restart. */
 final class Hunt {

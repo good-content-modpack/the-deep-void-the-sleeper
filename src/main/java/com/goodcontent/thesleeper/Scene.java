@@ -1,4 +1,4 @@
-package com.bettercontent.betterabyssalhorror;
+package com.goodcontent.thesleeper;
 
 import java.util.UUID;
 import net.minecraft.network.FriendlyByteBuf;

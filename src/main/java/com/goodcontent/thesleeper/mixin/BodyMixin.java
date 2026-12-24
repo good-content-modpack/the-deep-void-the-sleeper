@@ -1,8 +1,8 @@
-package com.bettercontent.betterabyssalhorror.mixin;
+package com.goodcontent.thesleeper.mixin;
 
-import com.bettercontent.betterabyssalhorror.client.SleeperView;
-import com.bettercontent.betterdeathsdoor.client.LastBodyRenderer;
-import com.bettercontent.betterdeathsdoor.network.LastBodiesPacket;
+import com.goodcontent.thesleeper.client.SleeperView;
+import com.goodcontent.deathsdoor.client.LastBodyRenderer;
+import com.goodcontent.deathsdoor.network.LastBodiesPacket;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * Don't remove the death site (compass), hide other deaths at that block, or change custody. */
 @Mixin(value=LastBodyRenderer.class, remap=false)
 abstract class BodyMixin {
-    private static final String DRAW = "Lcom/bettercontent/betterdeathsdoor/client/LastBodyRenderer;draw(Lnet/minecraftforge/client/event/RenderLevelStageEvent;Lnet/minecraft/core/GlobalPos;Ljava/lang/String;Lnet/minecraft/resources/ResourceLocation;I)V";
+    private static final String DRAW = "Lcom/goodcontent/deathsdoor/client/LastBodyRenderer;draw(Lnet/minecraftforge/client/event/RenderLevelStageEvent;Lnet/minecraft/core/GlobalPos;Ljava/lang/String;Lnet/minecraft/resources/ResourceLocation;I)V";
 
     @WrapWithCondition(method="render", at=@At(value="INVOKE", target=DRAW, ordinal=0), remap=false)
     private static boolean local(RenderLevelStageEvent event, GlobalPos site, String model, ResourceLocation skin, int layers) {

@@ -1,7 +1,7 @@
-package com.bettercontent.betterabyssalhorror.client;
+package com.goodcontent.thesleeper.client;
 
-import com.bettercontent.betterabyssalhorror.Scene;
-import com.bettercontent.betterabyssalhorror.Sleeper;
+import com.goodcontent.thesleeper.Scene;
+import com.goodcontent.thesleeper.Sleeper;
 import com.mojang.blaze3d.vertex.*;
 import java.util.EnumSet;
 import net.minecraft.client.model.geom.ModelPart;
@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
-import static com.bettercontent.betterabyssalhorror.HuntRules.*;
+import static com.goodcontent.thesleeper.HuntRules.*;
 
 /** An articulated cuboid silhouette, authored in blocks. Negative Z faces the mark. */
 final class Giant {

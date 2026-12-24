@@ -15,8 +15,8 @@ import uuid
 root = Path(__file__).resolve().parent
 cache = Path.home()/'.cache/bc'
 forge = '1.20.1-47.4.29'
-mods = Path(os.getenv('BC_CUSTOM_MOD_JAR_DIR',root.parents[1]/'better-content-modpack/mods'))
-libs = Path(os.getenv('FORGE_LIBRARIES',root.parents[1]/'better-content-hydrology/build/hydro-cache/better-content-server/libraries')).resolve()
+mods = Path(os.getenv('BC_CUSTOM_MOD_JAR_DIR',root.parents[1]/'good-content-modpack/mods'))
+libs = Path(os.getenv('FORGE_LIBRARIES',root.parents[1]/'good-content-hydrology/build/hydro-cache/good-content-server/libraries')).resolve()
 launcher = os.getenv('PORTABLEMC') or shutil.which('portablemc') or next((Path.home()/'.cache/pipx').glob('*/bin/portablemc'))
 assert (libs/f'net/minecraftforge/forge/{forge}/unix_args.txt').is_file()
 (root/'run').mkdir(exist_ok=True)
@@ -27,8 +27,8 @@ with socket.socket() as sock:
     port=str(sock.getsockname()[1])
 (work/'libraries').symlink_to(libs,target_is_directory=True)
 (work/'mods').mkdir()
-for base,names in [(root/'build/libs',['better-abyssal-horror-0.1.0','better-abyssal-horror-0.1.0-fixture-only']),
-                   (mods,['better-deaths-door-1.0.0','better-spawns-1.0.0','better-gameplay-notices-1.0.1']),
+for base,names in [(root/'build/libs',['the-deep-void-the-sleeper-0.1.0','the-deep-void-the-sleeper-0.1.0-fixture-only']),
+                   (mods,['deaths-door-injuries-and-treatment-1.0.0','scout-your-spawn-1.0.0','hud-notification-library-1.0.1']),
                    (cache/'packwiz-downloads/mods',['the_deep_void-1.99.6-forge-1.20.1','geckolib-forge-1.20.1-4.8.6','curios-forge-5.14.1+1.20.1','kotlinforforge-4.13.0-all','pneumaticcraft-repressurized-6.0.23+mc1.20.1'])]:
     for name in names: shutil.copyfile(base/(name+'.jar'),work/'mods'/(name+'.jar'))
 (work/'eula.txt').write_text('eula=true\n')
@@ -48,7 +48,7 @@ max-players=2
 ''')
 (work/'defaultconfigs').mkdir()
 trailer = os.getenv('SLEEPER_TRAILER') == '1'
-config = work/'defaultconfigs/better_abyssal_horror-server.toml'
+config = work/'defaultconfigs/the_sleeper-server.toml'
 if trailer:
     shutil.copyfile(mods.parent/'defaultconfigs'/config.name, config)
 else:
@@ -115,7 +115,7 @@ try:
     wait('server.log','Witness has the following entity data:',5)
     stop()
     # Verify the kill switch and restoration with the gameplay JAR still installed.
-    (work/'sleeper-check/serverconfig/better_abyssal_horror-server.toml').write_text('enabled = false\n')
+    (work/'sleeper-check/serverconfig/the_sleeper-server.toml').write_text('enabled = false\n')
     server=boot(True)
     connect('Witness',True)
     wait('restart.log','Witness joined the game',90)

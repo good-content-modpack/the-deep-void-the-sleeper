@@ -1,7 +1,7 @@
 package expedition;
 
-import com.bettercontent.betterabyssalhorror.Scene;
-import com.bettercontent.betterabyssalhorror.client.SleeperView;
+import com.goodcontent.thesleeper.Scene;
+import com.goodcontent.thesleeper.client.SleeperView;
 import com.mojang.logging.LogUtils;
 import java.io.File;
 import java.util.HashSet;

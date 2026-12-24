@@ -1,4 +1,4 @@
-package com.bettercontent.betterabyssalhorror;
+package com.goodcontent.thesleeper;
 
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;

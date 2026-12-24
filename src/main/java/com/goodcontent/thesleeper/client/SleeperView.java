@@ -1,7 +1,7 @@
-package com.bettercontent.betterabyssalhorror.client;
+package com.goodcontent.thesleeper.client;
 
-import com.bettercontent.betterabyssalhorror.Scene;
-import com.bettercontent.betterabyssalhorror.Sleeper;
+import com.goodcontent.thesleeper.Scene;
+import com.goodcontent.thesleeper.Sleeper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.HashMap;
 import java.util.Map;
@@ -29,8 +29,8 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Quaternionf;
-import static com.bettercontent.betterabyssalhorror.HuntRules.ramp;
-import static com.bettercontent.betterabyssalhorror.Scene.Phase;
+import static com.goodcontent.thesleeper.HuntRules.ramp;
+import static com.goodcontent.thesleeper.Scene.Phase;
 
 @Mod.EventBusSubscriber(modid=Sleeper.ID, value=Dist.CLIENT)
 public final class SleeperView {

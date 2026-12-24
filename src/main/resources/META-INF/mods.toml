@@ -2,35 +2,35 @@ modLoader="javafml"
 loaderVersion="[47,)"
 license="All Rights Reserved"
 [[mods]]
-modId="better_abyssal_horror"
+modId="the_sleeper"
 version="0.1.0"
 displayName="The Deep Void: The Sleeper"
 description='''The Sleeper hunts expeditions in the Deep Void. Destructive encounters require server opt-in.'''
-[[dependencies.better_abyssal_horror]]
+[[dependencies.the_sleeper]]
 modId="forge"
 mandatory=true
 versionRange="[47.4.29,48)"
 ordering="NONE"
 side="BOTH"
-[[dependencies.better_abyssal_horror]]
+[[dependencies.the_sleeper]]
 modId="minecraft"
 mandatory=true
 versionRange="[1.20.1,1.21)"
 ordering="NONE"
 side="BOTH"
-[[dependencies.better_abyssal_horror]]
-modId="better_deaths_door"
+[[dependencies.the_sleeper]]
+modId="deaths_door"
 mandatory=true
 versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
-[[dependencies.better_abyssal_horror]]
-modId="better_spawns"
+[[dependencies.the_sleeper]]
+modId="scout_your_spawn"
 mandatory=true
 versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
-[[dependencies.better_abyssal_horror]]
+[[dependencies.the_sleeper]]
 modId="the_deep_void"
 mandatory=true
 versionRange="[0,)"

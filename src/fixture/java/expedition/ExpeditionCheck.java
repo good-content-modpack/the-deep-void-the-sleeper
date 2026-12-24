@@ -1,9 +1,9 @@
 package expedition;
 
-import com.bettercontent.betterabyssalhorror.*;
-import com.bettercontent.betterdeathsdoor.api.event.InjuryEvent;
-import com.bettercontent.betterspawns.integration.OnboardingIntegration;
-import com.bettercontent.betterspawns.respawn.PersonalRespawnService;
+import com.goodcontent.thesleeper.*;
+import com.goodcontent.deathsdoor.api.event.InjuryEvent;
+import com.goodcontent.scoutyourspawn.integration.OnboardingIntegration;
+import com.goodcontent.scoutyourspawn.respawn.PersonalRespawnService;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -110,23 +110,23 @@ public final class ExpeditionCheck {
         if (CANISTER.equals(ForgeRegistries.ITEMS.getKey(stack.getItem()))) canisters+=stack.getCount();
     }
     @SubscribeEvent public void attack(LivingAttackEvent e) {
-        if (start<0 || !e.getSource().getMsgId().equals("better_abyssal_horror.consumption")) return;
+        if (start<0 || !e.getSource().getMsgId().equals("the_sleeper.consumption")) return;
         check(e.getAmount()==Math.min(4096,16<<Math.min(attempts,8)),"bite damage");
         attempts++;
         LOG.info("CHECK bite {} dmg={} health={}",attempts,e.getAmount(),e.getEntity().getHealth());
     }
     @SubscribeEvent public void entered(InjuryEvent.EnteredDoor e) {
-        if (start>=0 && e.source().getMsgId().equals("better_abyssal_horror.consumption")) door=true;
+        if (start>=0 && e.source().getMsgId().equals("the_sleeper.consumption")) door=true;
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public void veto(LivingDeathEvent e) {
-        if (start>=0 && !vetoDeath && e.getSource().getMsgId().equals("better_abyssal_horror.consumption")) {
+        if (start>=0 && !vetoDeath && e.getSource().getMsgId().equals("the_sleeper.consumption")) {
             vetoDeath=true; e.setCanceled(true); LOG.info("CHECK canceled one death attempt");
         }
     }
     @SubscribeEvent public void confirmed(InjuryEvent.FinalDeath e) {
         if (start<0) return;
         check(e.getEntity().getScoreboardName().equals(SNACK) && door && vetoDeath && attempts>=3,"no ordinary Door transition");
-        check(death==-1 && e.source().getMsgId().equals("better_abyssal_horror.consumption"),"unexpected final death");
+        check(death==-1 && e.source().getMsgId().equals("the_sleeper.consumption"),"unexpected final death");
         death=e.getEntity().level().getGameTime();
         check(e.getEntity().getY()-startHeight>27,"not physically lifted");
     }

@@ -4,7 +4,7 @@ Standalone Forge 1.20.1 mod for Good Content. Requires matching client and serve
 
 ## World safety
 
-Gameplay defaults **off**. `enabled = true` in `<world>/serverconfig/better_abyssal_horror-server.toml` opts that world into lethal encounters and permanent excavation. Use a disposable copy only until integration is qualified. Before deployment, stop the server and back up the whole world including player data, configs and dimensions, plus the matching pack. A player can lead the Sleeper through another player's base. Normal drops can despawn, burn or be picked up; drops aren't escrow.
+Gameplay defaults **off**. `enabled = true` in `<world>/serverconfig/the_sleeper-server.toml` opts that world into lethal encounters and permanent excavation. Use a disposable copy only until integration is qualified. Before deployment, stop the server and back up the whole world including player data, configs and dimensions, plus the matching pack. A player can lead the Sleeper through another player's base. Normal drops can despawn, burn or be picked up; drops aren't escrow.
 
 To stop encounters, shut down cleanly, set `enabled = false` and restart with the same JAR installed. Verify returning players are free of the grip. This keeps the registered entity and damage type available and the recovery hook active. **Disabling cannot restore blocks or items.** To undo damage restore the consistent pre-change backup with the server stopped, preserving the current save separately. Do not merge player inventories across snapshots.
 
@@ -26,6 +26,6 @@ python3 check.py                     # randomized mod default
 SLEEPER_TRAILER=1 python3 check.py   # pack defaultconfigs, expects 400 ticks
 ```
 
-Runtime artifact: `build/libs/better-abyssal-horror-0.1.0.jar`. **Never distribute the `-fixture-only.jar`**: it manipulates onboarding, terrain, inventory and game rules in the test world. The Python runner uses the workspace's cached Forge libraries, PortableMC, Xvfb, Mesa and pinned mods (see `check.py` for paths and overrides). It starts a new loopback server and two clients in `run/check-*`, then restarts the same disposable world with encounters disabled. Logs and potentially disturbing screenshots stay there; no image viewer is launched.
+Runtime artifact: `build/libs/the-deep-void-the-sleeper-0.1.0.jar`. **Never distribute the `-fixture-only.jar`**: it manipulates onboarding, terrain, inventory and game rules in the test world. The Python runner uses the workspace's cached Forge libraries, PortableMC, Xvfb, Mesa and pinned mods (see `check.py` for paths and overrides). It starts a new loopback server and two clients in `run/check-*`, then restarts the same disposable world with encounters disabled. Logs and potentially disturbing screenshots stay there; no image viewer is launched.
 
 This isolated fixture uses peaceful difficulty, no mob spawning and keepInventory. It does not qualify the complete pack, overlapping enemies, all machine drops, long shafts, abrupt process loss, live dimension transfers or arbitrary player bases. Confirm those separately before integration. A clean stop during a lift is not a crash test.

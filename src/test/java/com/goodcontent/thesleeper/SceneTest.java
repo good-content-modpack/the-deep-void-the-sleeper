@@ -1,4 +1,4 @@
-package com.bettercontent.betterabyssalhorror;
+package com.goodcontent.thesleeper;
 
 import io.netty.buffer.Unpooled;
 import java.util.UUID;
