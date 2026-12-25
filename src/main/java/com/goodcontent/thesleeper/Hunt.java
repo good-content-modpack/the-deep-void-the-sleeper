@@ -30,7 +30,7 @@ final class Hunt {
     private long alertUntil;
     // A projectile can remain suspended beyond simulation distance with nonzero velocity.
     private final Set<Projectile> noticed=Collections.newSetFromMap(new WeakHashMap<>());
-    private Vec3 mark, feet;
+    private Vec3 mark, feet, attackOrigin;
     private double stride, height, digHeight;
     private Excavation cut;
     private Grip seat;
@@ -124,11 +124,17 @@ final class Hunt {
                 && (victim == null || victim.level()!=level || !eligible(victim))) {
             abort(victim); sync(now); return true;
         }
+        if (phase == Phase.DIG || phase == Phase.REACH) {
+            if (HuntRules.escaped(attackOrigin, victim.position()) || !canStrike(victim)) {
+                abort(victim); sync(now); return true;
+            }
+            mark = HuntRules.track(mark, victim.position());
+        }
         switch (phase) {
             case SLEEP -> { if (age >= delay) enter(Phase.RISE); }
             case RISE -> { if (age >= HuntRules.WAKE) enter(Phase.HUNT); }
             case HUNT -> chase(next,now);
-            case DIG -> dig(victim,next,age);
+            case DIG -> dig(victim,age);
             case REACH -> { if (age>=HuntRules.REACH) capture(victim); }
             case RETRACT -> { if (age>=HuntRules.RETRACT) enter(Phase.HUNT); }
             case LIFT, CHEW -> carry(victim,age);
@@ -153,18 +159,21 @@ final class Hunt {
             feet = feet.add(0,Math.max(-2,Math.min(2,dy)),0);
         }
         if (distance > 88 || distance < 54 || now < retryAt) return;
-        if (!level.getWorldBorder().isWithinBounds(p.blockPosition()) || p.getY() < level.getMinBuildHeight()
-                || p.getY() > level.getMaxBuildHeight()-5) return;
+        if (!canStrike(p)) return;
+        attackOrigin = mark;
         cut = new Excavation(level,p.blockPosition());
         digHeight = 0;
         enter(Phase.DIG);
     }
-    private void dig(ServerPlayer p,ServerPlayer nearest,long age) {
-        if (p != nearest || p.position().distanceToSqr(mark)>9) {
-            cut=null; enter(Phase.HUNT); return;
-        }
-        // Telegraph before any destruction. A moving player can get away from the committed cut.
-        var result = cut.tick(age>=HuntRules.WINDUP);
+    private boolean canStrike(ServerPlayer p) {
+        return level.getWorldBorder().isWithinBounds(p.blockPosition()) && p.getY() >= level.getMinBuildHeight()
+                && p.getY() <= level.getMaxBuildHeight()-5;
+    }
+    private void dig(ServerPlayer p,long age) {
+        // Moving the shaft does not reset the windup. Never mine along a teleport path.
+        if (!cut.centeredOn(p.blockPosition())) cut = new Excavation(level,p.blockPosition());
+        var result = cut.tick(age>=HuntRules.WINDUP && HuntRules.catches(
+                mark.subtract(p.position()).horizontalDistanceSqr(),mark.y-p.getY()));
         digHeight = Math.max(0,cut.height()-mark.y);
         if (result == Excavation.Result.WORKING) return;
         if (cut.removed>0) LOG.info("Sleeper excavated {} blocks at {} ({})",cut.removed,mark,result);
@@ -174,7 +183,7 @@ final class Hunt {
             enter(Phase.HUNT);
         } else {
             digHeight = 0;
-            enter(Phase.REACH); // Freeze the aim here. Never snap to a new player during a swing.
+            enter(Phase.REACH);
         }
     }
     private void capture(ServerPlayer p) {
@@ -264,7 +273,7 @@ final class Hunt {
         }
     }
     private void sync(long now) {
-        int interval = phase==Phase.HUNT || phase==Phase.DIG ? 4 : 20;
+        int interval = phase==Phase.REACH ? 2 : phase==Phase.HUNT || phase==Phase.DIG ? 4 : 20;
         if (!changed && now%interval!=0) return;
         var packet = new Scene(phase,since,target,feet,mark,height,stride,digHeight);
         for (var p : level.getServer().getPlayerList().getPlayers()) {

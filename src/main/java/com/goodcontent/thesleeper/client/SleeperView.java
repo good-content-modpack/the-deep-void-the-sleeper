@@ -57,7 +57,7 @@ public final class SleeperView {
         if (active==null || !active.target().equals(scene.target())) skin=null;
         boolean same = active!=null && active.phase()==scene.phase() && active.since()==scene.since();
         if (!same) last = -1;
-        old = same && (scene.phase()==Phase.HUNT || scene.phase()==Phase.DIG) ? active : null;
+        old = same && (scene.phase()==Phase.HUNT || scene.phase()==Phase.DIG || scene.phase()==Phase.REACH) ? active : null;
         active=scene;
         if (scene.phase()==Phase.FEED && !same) {
             consumed.put(scene.target(),BlockPos.containing(scene.mark().add(0,scene.reachHeight(),0)));
@@ -98,16 +98,27 @@ public final class SleeperView {
         if (mc.level==null || mc.level.dimension()!=Sleeper.VOID) return;
         double now=mc.level.getGameTime()+e.getPartialTick();
         double age=Math.max(0,now-active.since());
-        Scene scene=old==null ? active : old.blend(active,Math.min(1,Math.max(0,(now-received)/4)));
+        int interval = active.phase()==Phase.REACH ? 2 : 4;
+        Scene scene=old==null ? active : old.blend(active,Math.min(1,Math.max(0,(now-received)/interval)));
         var origin=scene.mark().subtract(e.getCamera().getPosition());
         var axis=scene.feet().subtract(scene.mark());
         var stack=e.getPoseStack();
         stack.pushPose();
         try {
             stack.translate(origin.x,origin.y,origin.z);
-            stack.mulPose(new Quaternionf().rotateY((float)Math.atan2(axis.x,axis.z)));
+            float yaw=(float)Math.atan2(axis.x,axis.z);
+            stack.mulPose(new Quaternionf().rotateY(yaw));
+            // The feeding double isn't an entity. Follow the victim's actual viewpoint,
+            // never the observing client's camera when another player was taken.
+            var target=mc.level.getPlayerByUUID(scene.target());
+            var scent=scene.mark().add(0,1.62,0);
+            if (target!=null && (scene.phase()!=Phase.FEED || target.isSpectator())) {
+                scent=target==mc.player ? e.getCamera().getPosition() : target.getEyePosition(e.getPartialTick());
+            } else if (scene.phase()==Phase.FEED) {
+                scent=scene.mark().add(0,scene.reachHeight()+1.62,0);
+            }
             var buffers=mc.renderBuffers().bufferSource();
-            new Giant(stack,buffers).render(scene,age);
+            new Giant(stack,buffers).render(scene,age,scent.subtract(scene.mark()).yRot(-yaw));
             if (scene.phase()==Phase.FEED && skin!=null && age<133) body(stack,buffers,scene,age);
         } finally { stack.popPose(); }
     }

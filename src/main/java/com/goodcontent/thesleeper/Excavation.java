@@ -32,6 +32,7 @@ final class Excavation {
         floor = center.getY()+2;
         y = floor;
     }
+    boolean centeredOn(BlockPos pos) { return center.equals(pos); }
     int height() { return y; }
     private boolean ready() {
         // Also require neighbours for block updates and permission hooks, including at chunk edges.

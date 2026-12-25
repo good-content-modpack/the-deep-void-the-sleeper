@@ -25,6 +25,16 @@ public record Scene(Phase phase, long since, UUID target, Vec3 feet, Vec3 mark, 
             next.reachHeight, stride+(next.stride-stride)*fraction, digHeight+(next.digHeight-digHeight)*fraction);
     }
     public Vec3 mouth() { return new Vec3(0,reachHeight+7,34); }
+    public double sniff(double age) {
+        if (phase!=Phase.FEED) return 0;
+        return HuntRules.ramp(age,25,30)-HuntRules.ramp(age,30,36)
+             + HuntRules.ramp(age,39,45)-HuntRules.ramp(age,45,54);
+    }
+    public Vec3 scentTarget(Vec3 viewer,double age) {
+        if (phase!=Phase.FEED) return viewer;
+        // One beat of attention on the double, then recognition of the spectator.
+        return palm(age).add(0,1.3,0).lerp(viewer,HuntRules.ramp(age,22,24));
+    }
     public Vec3 palm(double age) {
         double y = phase == Phase.LIFT ? HuntRules.lifted(age,reachHeight) : reachHeight;
         return new Vec3(0,y,0).lerp(mouth().add(0,0,-11), phase == Phase.FEED ? HuntRules.ramp(age,4,85) : 0);

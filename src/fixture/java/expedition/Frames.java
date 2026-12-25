@@ -25,7 +25,7 @@ public final class Frames {
         long t=mc.level.getGameTime()-s.since();
         int at=switch(s.phase()) {
             case RISE -> 275; case LIFT -> 95; case REACH -> 26; case CHEW -> 3;
-            case FEED -> t>=115 ? 115 : 65; default -> -1;
+            case FEED -> t>=115 ? 115 : t>=15 ? 5*(int)(t/5) : -1; default -> -1;
         };
         String label=s.phase()+"-"+at;
         if (at<0 || t<at || !frames.add(label)) return;

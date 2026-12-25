@@ -166,6 +166,13 @@ public final class ExpeditionCheck {
                 LOG.info("CHECK projectile attention");
             }
         }
+        if (phase==Scene.Phase.REACH && !dodged && now-(long)field(hunt,"since")==HuntRules.REACH-1) {
+            var aim=(net.minecraft.world.phys.Vec3)field(hunt,"mark");
+            check(first.equals(field(hunt,"target")) && aim.distanceToSqr(a.position())<1,
+                    "reach failed to track original player through movement");
+            // A last-tick teleport genuinely outruns the hand, unlike ordinary movement.
+            position(a,level,false); dodged=true;
+        }
         if (phase!=previous) {
             LOG.info("CHECK {} +{} target={} broke={} drops={}/{}",phase,now-start,field(hunt,"target"),broken,diamonds,gold);
             previous=phase;
@@ -179,7 +186,8 @@ public final class ExpeditionCheck {
                 LOG.info("CHECK machine={} canister={} peak END event span={}us",machines,canisters,peakDigNanos/1000);
                 check(machines==1 && canisters==1,"charging station and contents dropped once");
                 check(first.equals(field(hunt,"target")),"wrong nearest");
-                position(a,level,false); position(b,level,true); dodged=true;
+                a.teleportTo(level,4.5,y,.5f,0,-28); a.connection.resetPosition();
+                position(b,level,true);
             }
             if (phase==Scene.Phase.RETRACT && death==-1) next++;
             if (phase==Scene.Phase.LIFT && death==-1) {
@@ -188,7 +196,30 @@ public final class ExpeditionCheck {
             }
             if (phase==Scene.Phase.FEED) check(death>lift && lift>0 && !b.isPassenger(),"feeding before accepted death");
         }
-        if (death!=-1 && b.isSpectator() && b.level()==level && b.isAlive()) watch=true;
+        if (death!=-1 && b.isSpectator() && b.level()==level && b.isAlive()) {
+            watch=true;
+            if (phase==Scene.Phase.FEED) {
+                long elapsed=now-(long)field(hunt,"since");
+                // Reframe the real spectator, never the feeding double or the head pose.
+                // Leave the first camera stationary across recognition, then compare both sides.
+                record View(int x,int height,int z,float pitch) {}
+                View v=switch ((int)elapsed) {
+                    case 6 -> new View(-16,43,-4,20);
+                    case 36 -> new View(16,43,-4,14);
+                    case 51 -> new View(-19,43,3,14);
+                    case 66 -> new View(0,51,0,23);
+                    case 81 -> new View(-16,49,1,21);
+                    case 96 -> new View(15,42,0,11);
+                    case 106 -> new View(-14,44,4,15);
+                    default -> null;
+                };
+                if (v!=null) {
+                    float yaw=(float)Math.toDegrees(Math.atan2(v.x(),(elapsed<51 ? 17 : 23)-v.z()));
+                    b.teleportTo(level,v.x()+.5,y+v.height(),v.z()+.5,yaw,v.pitch());
+                    b.connection.resetPosition();
+                }
+            }
+        }
         if (death!=-1 && now-death>240 && a.getVehicle() instanceof Grip && a.getY()>y+6) {
             check(watch && b.getInventory().countItem(Items.EMERALD)==9,"spectator or retained gear");
             check((long)field(hunt,"slowUntil")>now,"no satiation");
